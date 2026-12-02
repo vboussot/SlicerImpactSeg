@@ -28,11 +28,11 @@ module works the same way, and so do CBCT and MRI volumes.
 
    ![IMPACT-Seg 3D: the structures of the pelvis](Screenshots/tutorial/03-fine.jpg)
 
-4. **A coarse map in seconds.** *Segmentation: IMPACT-Seg Coarse* gives 11 body regions and tissues
+4. **A coarse map in seconds.** *Segmentation: IMPACT-Seg Coarse 3D* gives 11 body regions and tissues
    (subcutaneous tissue, muscle, abdominal and thoracic cavities, bones, spinal cord, ...). It runs on the CPU, in
    about 15 s here.
 
-   ![IMPACT-Seg Coarse on the CPU](Screenshots/tutorial/04-coarse.jpg)
+   ![IMPACT-Seg Coarse 3D on the CPU](Screenshots/tutorial/04-coarse.jpg)
 
 5. **Evaluate against a reference.** Run *Segmentation: MRSegmentator* with its five folds and **Uncertainty**
    ticked (about 10 minutes on the CPU). Load the reference segmentation as a label map (*Add Data*, option
@@ -54,7 +54,7 @@ From the command line, the same runs are:
 
 ```bash
 konfai-apps infer HCedric/IMPACTSeg:fine-3d -i CT.mha -o Output --gpu 0
-konfai-apps infer HCedric/IMPACTSeg:coarse -i CT.mha -o Output --cpu 1
+konfai-apps infer HCedric/IMPACTSeg:coarse-3d -i CT.mha -o Output --cpu 1
 konfai-apps infer VBoussot/MRSegmentator-KonfAI:MRSegmentator -i CT.mha -o Output --cpu 1 -uncertainty
 konfai-apps eval VBoussot/MRSegmentator-KonfAI:MRSegmentator -i Segmentation.mha --gt Reference.mha -o Evaluation
 konfai-apps uncertainty VBoussot/MRSegmentator-KonfAI:MRSegmentator -i InferenceStack.mha -o Uncertainty
