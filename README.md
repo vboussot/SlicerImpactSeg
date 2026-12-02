@@ -3,6 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/vboussot/SlicerImpactSeg/blob/main/LICENSE)
 [![Models](https://img.shields.io/badge/models-huggingface-orange)](https://huggingface.co/HCedric/IMPACTSeg)
 [![Slicer](https://img.shields.io/badge/3D%20Slicer-extension-8A2BE2)](https://github.com/vboussot/SlicerImpactSeg)
+[![Paper](https://img.shields.io/badge/📌%20Paper-IMPACT--Seg-blue)](https://arxiv.org/abs/2611.32903)
 [![Paper](https://img.shields.io/badge/📌%20Paper-KonfAI-blue)](https://arxiv.org/abs/2508.09823)
 
 <img src="ImpactSeg.png" alt="IMPACT-Seg logo" width="250" align="right">
@@ -23,7 +24,8 @@ The **Impact Seg** module (category *Segmentation*) runs the chosen segmentation
 |-----|------------|-------|
 | **IMPACT-Seg 3D** | 126: abdominal and thoracic organs, lung lobes, heart chambers and great vessels, every vertebra and rib, pelvic and limb bones, trunk muscles, head-and-neck organs at risk | 3D network at 1.5 × 1.5 × 2 mm, five folds. The more accurate. |
 | **IMPACT-Seg 2.5D** | the same 126 | Five adjacent slices at a time, five folds. The lighter. |
-| **IMPACT-Seg Coarse** | 11 body regions and tissues: subcutaneous tissue, muscle, abdominal and thoracic cavities, bones, glands, pericardium, breast implant, mediastinum, spinal cord, brain | 3D network at 3 mm, one model. Runs on a CPU. |
+| **IMPACT-Seg Coarse 3D** | 11 body regions and tissues: subcutaneous tissue, muscle, abdominal and thoracic cavities, bones, glands, pericardium, breast implant, mediastinum, spinal cord, brain | 3D network at 3 mm, one model. Runs on a CPU. |
+| **IMPACT-Seg Coarse 2.5D** | the same 11 | Five adjacent slices at a time at 3 mm, one model. |
 | **MRSegmentator** | 40 structures, MRI and CT | five folds |
 | **TotalSegmentator** (CT or MRI, full or 3 mm) | 117 on CT, 50 on MRI | one to five models |
 
@@ -54,7 +56,7 @@ The same apps run outside Slicer, on the same weights:
 ```bash
 pip install konfai-apps
 konfai-apps infer HCedric/IMPACTSeg:fine-3d -i ct.nii.gz -o Output --gpu 0
-konfai-apps infer HCedric/IMPACTSeg:coarse -i ct.nii.gz -o Output --cpu 1
+konfai-apps infer HCedric/IMPACTSeg:coarse-3d -i ct.nii.gz -o Output --cpu 1
 konfai-apps eval VBoussot/MRSegmentator-KonfAI:MRSegmentator -i segmentation.mha --gt reference.mha -o Evaluation
 ```
 
@@ -83,6 +85,10 @@ Related projects:
 
 The extension is released under the [Apache License 2.0](LICENSE). MRSegmentator and TotalSegmentator are the work of their authors: cite them as given on each app's card.
 
-If you use IMPACT-Seg in your research, please cite:
+If you use IMPACT-Seg in your research, please cite its paper:
+
+> Hémon, C., Boussot, V., McCormick, M., Zimmermann, L., Kurz, C. & Landry, G., **IMPACT-Seg: Consistent Anatomical Segmentation and Representation Learning Across CT, CBCT, and MRI.** [arXiv:2611.32903](https://arxiv.org/abs/2611.32903), 2026.
+
+and KonfAI, which runs it:
 
 > Boussot, V. & Dillenseger, J.-L., **KonfAI: A Modular and Fully Configurable Framework for Deep Learning in Medical Imaging.** [arXiv:2508.09823](https://arxiv.org/abs/2508.09823), 2025.
